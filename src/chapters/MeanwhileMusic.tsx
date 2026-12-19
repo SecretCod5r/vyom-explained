@@ -42,8 +42,8 @@ export const MeanwhileMusic: React.FC<MeanwhileMusicProps> = ({ onInteract }) =>
                 lineHeight: 1.32,
               }}
             >
-              I write songs and play guitar. Some of it is on Spotify. This track is instrumental,
-              so there are no lyrics to quote.
+              I write songs and play guitar, and I made this instrumental track in FL Studio on
+              Spotify—so there are no lyrics to quote.
             </p>
 
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'center' }}>

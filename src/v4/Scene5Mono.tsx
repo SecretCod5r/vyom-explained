@@ -254,7 +254,7 @@ export const Scene5Mono: React.FC<Scene5MonoProps> = ({
           <span className="v4-micro m5-idx">PERSONAL DETOUR · NO AUTOPLAY</span>
           <h3>Brain melted by self-criticism? Take thirty seconds.</h3>
           <p>
-            Outside client work, I record instrumental guitar tracks on{' '}
+            Outside client work, I produce instrumental tracks in FL Studio on{' '}
             <a
               href={SITE_META.spotifyTrackUrl}
               target="_blank"
@@ -263,7 +263,7 @@ export const Scene5Mono: React.FC<Scene5MonoProps> = ({
             >
               Spotify
             </a>{' '}
-            and am slowly writing{' '}
+            (alongside playing guitar and writing songs) and am slowly writing{' '}
             <button
               type="button"
               onClick={() => {
@@ -278,8 +278,8 @@ export const Scene5Mono: React.FC<Scene5MonoProps> = ({
           </p>
           {vinylNotesOpen && (
             <p className="m5-easter-note v4-micro">
-              Easter egg: pure instrumental guitar track recorded because spreadsheets needed an
-              antidote. Zero vocals, zero AI audio.
+              Easter egg: made in FL Studio because spreadsheets needed an antidote. Zero vocals,
+              zero AI audio.
             </p>
           )}
           {novelHintOpen && (

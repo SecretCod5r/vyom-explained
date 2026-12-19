@@ -202,7 +202,7 @@ export const Scene2OriginZensick: React.FC = () => {
           {/* Natural Personality Integration (NOT a robotic separated box!) */}
           <aside className="s2-life-aside">
             <p className="s2-life-quote">
-              When I close the laptop, I write songs, play guitar, release instrumental tracks on{' '}
+              When I close the laptop, I write songs, play guitar, release FL Studio tracks on{' '}
               <a
                 href="https://open.spotify.com/track/7hDczNGoFLu2ymBYUcHnmV"
                 target="_blank"
