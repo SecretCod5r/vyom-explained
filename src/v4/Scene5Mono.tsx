@@ -28,9 +28,9 @@ const AUDIT_ITEMS = [
   },
   {
     big: '₹30 LAKH ORDER',
-    stamp: 'UNATTRIBUTED TO ADS',
+    stamp: 'ONLINE CHANNEL, NOT SOLO AD ROAS',
     kind: 'circle' as const,
-    note: 'Client-reported bulk order during engagement. Zero fake calculated attribution claimed.',
+    note: 'Client-reported ₹30L bulk sale came through the online presence we built from zero. Still not claiming a silly 250x ad-only ROAS ratio.',
   },
   {
     big: 'SMART DECKS',

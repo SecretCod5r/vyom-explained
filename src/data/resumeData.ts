@@ -26,7 +26,7 @@ export const RESUME_DATA = {
       context: 'Integrated marketing business incubated under MHCIIE, Hansraj College',
       period: 'May 2025 – Present',
       bullets: [
-        'Tanish Creation (B2B textile manufacturer): led a three-month customer acquisition engagement on a ₹12,000 monthly ad budget, targeting wholesalers, manufacturers and distributors. Grew Instagram from zero to 1,300+ followers and supported wholesale buyer acquisition, including an order from FirstCry India and a client-reported ₹30 lakh bulk order during the engagement (not independently attributed to ads).',
+        'Tanish Creation (B2B textile manufacturer): brought the manufacturer online and led a three-month customer acquisition engagement on a ₹12,000 monthly ad budget, targeting wholesalers, manufacturers and distributors. Grew Instagram from zero to 1,300+ followers and supported wholesale buyer acquisition, including an order from FirstCry India and a client-reported ₹30 lakh online bulk order during the engagement (sourced through the new online channel, without claiming standalone ad-only ROAS).',
         'XY Essentials (D2C men’s skincare): contributed to funnel optimisation, landing page improvements and conversion tracking; oversaw team-led paid campaigns that achieved 3.2x ROAS.',
         'VYRE (D2C fashion): led the Shopify storefront build and oversaw GA4, Meta Pixel, Conversion API and performance dashboard setup, establishing the brand’s e-commerce and measurement foundation.',
         'Growth strategy: built a SaaS growth plan for StarrVault (positioning, customer journeys, acquisition funnels, retention) and a 90-day content and brand growth strategy for QOTN (D2C apparel).',

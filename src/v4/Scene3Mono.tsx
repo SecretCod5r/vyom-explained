@@ -192,7 +192,7 @@ export const Scene3Mono: React.FC = () => {
                     </div>
                   </div>
                   <span className="v4-micro m3-caveat-chip">
-                    CLIENT-REPORTED · NOT INDEPENDENTLY AD-ATTRIBUTED
+                    ONLINE INBOUND · CLIENT-REPORTED
                   </span>
                 </div>
               </div>
@@ -217,8 +217,8 @@ export const Scene3Mono: React.FC = () => {
           },
           {
             k: 'ATTRIBUTION',
-            v: '₹30 lakh was client-reported during our three-month engagement. I will not divide it by ₹12k and claim fake ad ROAS.',
-            d: 'B2B manufacturing closes offline over weeks. Claiming solo ad credit for a factory order would be dishonest.',
+            v: 'We took Tanish online from scratch, and the client reported a ₹30 lakh bulk sale through that new online channel. I still will not divide it by ₹12k and claim fake solo ad ROAS.',
+            d: 'Our online build created the inbound buyer channel; the factory sales team handled sampling, negotiation and offline closing.',
           },
         ].map((row, idx) => (
           <div
