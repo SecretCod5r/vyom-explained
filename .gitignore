@@ -1,0 +1,10 @@
+node_modules/
+dist/
+dist-ssr/
+*.local
+.env
+.env.*
+tsconfig.tsbuildinfo
+.DS_Store
+Thumbs.db
+FACTUAL_VERIFICATION_CHECKLIST.md

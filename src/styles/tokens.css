@@ -1,0 +1,45 @@
+:root {
+  /* Palette: The Delhi Desk, evolved */
+  --paper-cream: #F3ECDC;
+  --paper-linen: #EAE1CE;
+  --paper-dossier: #EFECE4;
+  --paper-dark: #171614;
+  --paper-slate: #1D2024;
+
+  --ink-primary: #1C1B19;
+  --ink-secondary: #3D3A34;
+  --ink-muted: #5C574E;
+  --ink-rule: rgba(28, 27, 25, 0.16);
+  --ink-rule-strong: rgba(28, 27, 25, 0.34);
+
+  --dark-text: #F2ECE0;
+  --dark-muted: #B6AFA0;
+  --dark-rule: rgba(242, 236, 224, 0.18);
+
+  /* Functional colour roles */
+  --notebook-orange: #C25B21;
+  --notebook-orange-ink: #9E410F;
+  --stamp-blue: #22389C;
+  --stamp-blue-soft: rgba(34, 56, 156, 0.08);
+  --highlighter-yellow: #F6D743;
+  --highlighter-yellow-soft: rgba(246, 215, 67, 0.55);
+
+  /* Quarantined to Chapter 5 (The Red Pen Audit) */
+  --correction-red: #CE3B26;
+  --correction-red-soft: rgba(206, 59, 38, 0.08);
+
+  /* Typography */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Newsreader', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-note: 'Caveat', cursive;
+
+  /* Spacing & Grid */
+  --container-max: 1380px;
+  --gutter: clamp(16px, 2.2vw, 32px);
+  --page-pad: clamp(20px, 4vw, 64px);
+  --spine-width: 6px;
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}

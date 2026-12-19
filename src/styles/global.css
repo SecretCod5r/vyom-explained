@@ -1,0 +1,374 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: auto;
+  background-color: var(--paper-cream);
+  color: var(--ink-primary);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-body);
+  font-size: clamp(1.125rem, 1.05rem + 0.25vw, 1.25rem);
+  line-height: 1.62;
+  color: var(--ink-primary);
+  background-color: var(--paper-cream);
+  overflow-x: clip;
+}
+
+/* Subtle archival paper grain overlay (3.5% opacity, non-blocking) */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Orange notebook spine binding applied only on v1 editorial archive */
+.v1-editorial-shell::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: var(--spine-width);
+  background: var(--notebook-orange);
+  z-index: 95;
+  pointer-events: none;
+}
+
+::selection {
+  background: var(--highlighter-yellow);
+  color: var(--ink-primary);
+}
+
+a {
+  color: var(--stamp-blue);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  text-decoration-thickness: 2.5px;
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--stamp-blue);
+  outline-offset: 3px;
+}
+
+/* Skip link for keyboard navigation */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 200;
+  background: var(--ink-primary);
+  color: var(--paper-cream);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  padding: 10px 16px;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* Layout Containers */
+.editorial-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--page-pad);
+}
+
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gutter);
+}
+
+/* Typography Utilities */
+.font-display {
+  font-family: var(--font-display);
+  font-variation-settings: 'SOFT' 40, 'WONK' 1;
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.font-note {
+  font-family: var(--font-note);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.chapter-question {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.03;
+  letter-spacing: -0.025em;
+  font-size: clamp(2.35rem, 4.6vw, 4.75rem);
+  margin: 0;
+  font-variation-settings: 'opsz' 96, 'SOFT' 50, 'WONK' 1;
+}
+
+.prose-column p {
+  margin-top: 0;
+  margin-bottom: 1.35em;
+  max-width: 64ch;
+}
+
+.prose-column p:last-child {
+  margin-bottom: 0;
+}
+
+/* Highlighter span (animated draw + visitor interactive highlight) */
+.hl-mark {
+  background: linear-gradient(
+    to right,
+    var(--highlighter-yellow) 0%,
+    var(--highlighter-yellow) 100%
+  );
+  background-repeat: no-repeat;
+  background-size: 100% 82%;
+  background-position: 0 85%;
+  padding: 0 3px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.hl-mark--animated {
+  background-size: 0% 82%;
+  transition: background-size 450ms var(--ease-editorial);
+}
+
+.hl-mark--animated.is-visible {
+  background-size: 100% 82%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hl-mark--animated {
+    background-size: 100% 82%;
+    transition: none;
+  }
+}
+
+/* Interactive highlightable sentences */
+.highlightable {
+  cursor: pointer;
+  border-bottom: 1px dashed rgba(28, 27, 25, 0.2);
+  transition: background-color 180ms ease;
+}
+
+.highlightable:hover {
+  background-color: rgba(246, 215, 67, 0.25);
+}
+
+.highlightable.is-user-highlighted {
+  background-color: var(--highlighter-yellow);
+  color: var(--ink-primary);
+  border-bottom-color: transparent;
+  padding: 1px 3px;
+}
+
+/* Dark theme override for highlightable */
+.surface-dark .highlightable {
+  border-bottom-color: rgba(242, 236, 224, 0.24);
+}
+.surface-dark .highlightable:hover {
+  background-color: rgba(246, 215, 67, 0.22);
+}
+.surface-dark .highlightable.is-user-highlighted {
+  background-color: var(--highlighter-yellow);
+  color: var(--ink-primary);
+}
+
+/* Artefact framing (photos, notebook scans — crooked, taped, flat paper shadow) */
+.artefact-frame {
+  position: relative;
+  background: #FAF6EC;
+  padding: 10px 10px 14px;
+  border: 1px solid rgba(28, 27, 25, 0.16);
+  box-shadow: 2px 4px 12px rgba(28, 27, 25, 0.08);
+}
+
+.artefact-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.artefact-tape {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 78px;
+  height: 22px;
+  background: rgba(235, 221, 184, 0.78);
+  border-left: 1px dashed rgba(28, 27, 25, 0.15);
+  border-right: 1px dashed rgba(28, 27, 25, 0.15);
+  pointer-events: none;
+}
+
+.artefact-caption {
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  line-height: 1.45;
+  color: var(--ink-muted);
+}
+
+/* Sceptic voice styling */
+.sceptic-box {
+  border-left: 3px solid var(--stamp-blue);
+  padding: 10px 14px;
+  background: var(--stamp-blue-soft);
+  color: var(--ink-primary);
+}
+
+.sceptic-tag {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--stamp-blue);
+  margin-bottom: 4px;
+}
+
+.sceptic-quote {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.08rem;
+  line-height: 1.35;
+  color: var(--stamp-blue);
+  margin: 0;
+}
+
+/* Stamp motif */
+.editorial-stamp {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border: 1.5px solid var(--stamp-blue);
+  color: var(--stamp-blue);
+  transform: rotate(-1.5deg);
+}
+
+/* Buttons */
+.btn-editorial {
+  appearance: none;
+  background: transparent;
+  border: 1.5px solid var(--ink-primary);
+  color: var(--ink-primary);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  padding: 10px 18px;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, transform 120ms ease;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-editorial:hover {
+  background: var(--ink-primary);
+  color: var(--paper-cream);
+}
+
+.btn-editorial--primary {
+  background: var(--ink-primary);
+  color: var(--paper-cream);
+}
+
+.btn-editorial--primary:hover {
+  background: var(--stamp-blue);
+  border-color: var(--stamp-blue);
+}
+
+.surface-dark .btn-editorial {
+  border-color: var(--dark-text);
+  color: var(--dark-text);
+}
+
+.surface-dark .btn-editorial:hover {
+  background: var(--dark-text);
+  color: var(--paper-dark);
+}
+
+/* Chapter spacing */
+.chapter-band {
+  position: relative;
+  padding-block: clamp(64px, 9vw, 128px);
+  border-top: 1px solid var(--ink-rule);
+}
+
+.chapter-band--dark {
+  background-color: var(--paper-dark);
+  color: var(--dark-text);
+  border-top-color: transparent;
+}
+
+.chapter-band--dossier {
+  background-color: var(--paper-dossier);
+  background-image:
+    linear-gradient(to right, rgba(28, 27, 25, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(28, 27, 25, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Responsive recomposition */
+@media (max-width: 960px) {
+  .grid-12 {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .col-span-full-mobile {
+    grid-column: 1 / -1 !important;
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    padding-bottom: 68px; /* clearance for mobile fixed bottom pill */
+  }
+}
+
+/* Print styles for Resume & Attention Receipt */
+@media print {
+  body::before,
+  body::after,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+}

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#F3ECDC" />
+  <rect x="0" y="0" width="24" height="630" fill="#C25B21" />
+  <line x1="88" y1="88" x2="1112" y2="88" stroke="#1C1B19" stroke-opacity="0.18" stroke-width="1" />
+  <text x="88" y="68" font-family="monospace" font-size="16" letter-spacing="3" fill="#1C1B19" fill-opacity="0.7">VYOM, EXPLAINED // ISSUE 01 // DELHI</text>
+  <text x="1112" y="68" text-anchor="end" font-family="monospace" font-size="16" fill="#22389C">THE ANTI-PORTFOLIO</text>
+  <text x="88" y="250" font-family="Georgia, serif" font-size="76" font-weight="600" fill="#1C1B19">Can I make you forget</text>
+  <text x="88" y="340" font-family="Georgia, serif" font-size="76" font-weight="600" fill="#1C1B19">you're reading a</text>
+  <rect x="640" y="280" width="356" height="82" fill="#F6D743" />
+  <text x="656" y="340" font-family="Georgia, serif" font-style="italic" font-size="76" font-weight="600" fill="#1C1B19">portfolio?</text>
+  <line x1="646" y1="322" x2="990" y2="314" stroke="#CE3B26" stroke-width="4" />
+  <text x="88" y="455" font-family="Georgia, serif" font-size="28" fill="#1C1B19" fill-opacity="0.78">Let's find out.</text>
+  <line x1="88" y1="530" x2="1112" y2="530" stroke="#1C1B19" stroke-opacity="0.18" stroke-width="1" />
+  <text x="88" y="570" font-family="monospace" font-size="16" fill="#1C1B19" fill-opacity="0.72">Founder of ZENSICK · Previously Head of Marketing at Veyora · Economics at Hansraj College</text>
+</svg>

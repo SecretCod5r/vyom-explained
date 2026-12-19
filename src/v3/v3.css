@@ -1,0 +1,116 @@
+/* Vyom, Explained. — Warm Contemporary Studio System (Chalk / Ink / Vermilion / Stone) */
+.v3-shell {
+  --v3-chalk: #F8F6F1;
+  --v3-ink: #191919;
+  --v3-ink-soft: #4F4C46;
+  --v3-vermilion: #FF542E;
+  --v3-stone: #D9D6CF;
+  --v3-espresso: #211F1D;
+  --v3-rule: rgba(25, 25, 25, 0.14);
+
+  background-color: var(--v3-chalk);
+  color: var(--v3-ink);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(1.02rem, 0.98rem + 0.22vw, 1.15rem);
+  line-height: 1.58;
+  overflow-x: clip;
+}
+
+/* Override Folded Corner colors cleanly inside v3 */
+.v3-shell .folded-corner-btn {
+  background: var(--v3-stone);
+  border-color: rgba(25, 25, 25, 0.2);
+  color: var(--v3-ink);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.82rem;
+}
+.v3-shell .folded-corner-btn:hover {
+  background: var(--v3-vermilion);
+  color: var(--v3-chalk);
+}
+.v3-shell .folded-corner-btn:hover strong {
+  color: var(--v3-chalk);
+}
+.v3-shell .folded-corner-ear {
+  border-color: var(--v3-vermilion) transparent transparent transparent;
+}
+.v3-shell .folded-corner-label strong {
+  color: var(--v3-ink);
+}
+.v3-shell .mobile-pdf-pill {
+  background: var(--v3-ink);
+  color: var(--v3-chalk);
+  border-color: var(--v3-vermilion);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.v3-container {
+  width: 100%;
+  max-width: 1380px;
+  margin-inline: auto;
+  padding-inline: clamp(22px, 4.2vw, 64px);
+}
+
+.v3-display {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  letter-spacing: -0.032em;
+  line-height: 0.98;
+}
+
+.v3-sceptic-slip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 12px;
+  background: var(--v3-ink);
+  color: var(--v3-chalk);
+  padding: 12px 20px;
+  transform: rotate(-1.2deg);
+}
+
+.v3-sceptic-slip strong {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--v3-vermilion);
+  letter-spacing: 0.02em;
+}
+
+.v3-sceptic-slip span {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-size: clamp(1.2rem, 1.7vw, 1.5rem);
+}
+
+.v3-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: 1.5px solid var(--v3-ink);
+  color: var(--v3-ink);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 11px 20px;
+  border-radius: 999px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.v3-btn:hover {
+  background: var(--v3-ink);
+  color: var(--v3-chalk);
+}
+
+.v3-btn--vermilion {
+  background: var(--v3-vermilion);
+  border-color: var(--v3-vermilion);
+  color: var(--v3-chalk);
+}
+
+.v3-btn--vermilion:hover {
+  background: var(--v3-ink);
+  border-color: var(--v3-ink);
+  color: var(--v3-chalk);
+}
