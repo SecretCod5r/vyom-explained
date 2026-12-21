@@ -35,7 +35,15 @@ class ConsentAwareAnalytics {
     const evt: TelemetryEvent = { name, detail, timestamp: Date.now() };
     this.eventLog.push(evt);
     if (!this.consentGranted) return;
-    // Integration hook: when GA4/Plausible credentials are configured in production, dispatch here.
+    const win = window as unknown as {
+      dataLayer?: Array<Record<string, unknown>>;
+      gtag?: (...args: unknown[]) => void;
+    };
+    win.dataLayer?.push({
+      event: name,
+      ...(detail ? { event_detail: detail } : {}),
+    });
+    win.gtag?.('event', name, detail ? { detail } : {});
   }
 
   public getSessionSummary() {
