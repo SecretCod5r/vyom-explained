@@ -336,7 +336,7 @@ export const Scene7Mono: React.FC<Scene7MonoProps> = ({
             <span className="m7-red-sq" aria-hidden="true" />
             (Sceptic) Obsessive research noted. Now why on earth would a company hire a founder?
           </span>
-          <a href="#chapter-8" className="m7-link">
+          <a href="#fourth-wall" className="m7-link">
             Final chapter ↓
           </a>
         </div>

@@ -19,6 +19,7 @@ import { Scene4Mono } from './v4/Scene4Mono';
 import { Scene5Mono } from './v4/Scene5Mono';
 import { Scene6Mono } from './v4/Scene6Mono';
 import { Scene7Mono } from './v4/Scene7Mono';
+import { SceneFourthWall } from './v4/SceneFourthWall';
 import { Scene8Mono } from './v4/Scene8Mono';
 import { EndingReceiptMono } from './v4/EndingReceiptMono';
 
@@ -118,6 +119,7 @@ export const App: React.FC = () => {
       ['chapter-5', '05. Audit'],
       ['chapter-6', '06. Wiring'],
       ['chapter-7', '07. Big Four'],
+      ['fourth-wall', '07+. Built'],
       ['chapter-8', '08. Job'],
       ['ending-receipt', '09. Receipt'],
     ];
@@ -276,21 +278,40 @@ export const App: React.FC = () => {
             </div>
             <ol className="v4-index-list">
               {CHAPTERS.map((ch) => (
-                <li key={ch.id}>
-                  <button
-                    type="button"
-                    onClick={() => jumpToSection(ch.id)}
-                    className={`v4-index-item ${currentChapterId === ch.id ? 'is-current' : ''}`}
-                  >
-                    <span className="v4-micro" style={{ color: 'var(--m-accent)' }}>
-                      {ch.number}
-                    </span>
-                    <span>{ch.question}</span>
-                    <span className="v4-micro" style={{ color: 'var(--m-muted)', fontSize: '10px' }}>
-                      {reachedChapters.includes(ch.id) ? 'READ' : ''}
-                    </span>
-                  </button>
-                </li>
+                <React.Fragment key={ch.id}>
+                  <li>
+                    <button
+                      type="button"
+                      onClick={() => jumpToSection(ch.id)}
+                      className={`v4-index-item ${currentChapterId === ch.id ? 'is-current' : ''}`}
+                    >
+                      <span className="v4-micro" style={{ color: 'var(--m-accent)' }}>
+                        {ch.number}
+                      </span>
+                      <span>{ch.question}</span>
+                      <span className="v4-micro" style={{ color: 'var(--m-muted)', fontSize: '10px' }}>
+                        {reachedChapters.includes(ch.id) ? 'READ' : ''}
+                      </span>
+                    </button>
+                  </li>
+                  {ch.id === 'chapter-7' && (
+                    <li>
+                      <button
+                        type="button"
+                        onClick={() => jumpToSection('fourth-wall')}
+                        className="v4-index-item"
+                      >
+                        <span className="v4-micro" style={{ color: 'var(--m-accent)' }}>
+                          !
+                        </span>
+                        <span>Wait. Who do you think built this website?</span>
+                        <span className="v4-micro" style={{ color: 'var(--m-accent)', fontSize: '10px' }}>
+                          BREAK
+                        </span>
+                      </button>
+                    </li>
+                  )}
+                </React.Fragment>
               ))}
               <li>
                 <button
@@ -334,6 +355,12 @@ export const App: React.FC = () => {
           />
           <Scene6Mono onInteract={recordExhibit} />
           <Scene7Mono
+            highlighterMode={highlighterMode}
+            isHighlighted={isHighlighted}
+            onToggleHighlight={toggleHighlight}
+            onInteract={recordExhibit}
+          />
+          <SceneFourthWall
             highlighterMode={highlighterMode}
             isHighlighted={isHighlighted}
             onToggleHighlight={toggleHighlight}
