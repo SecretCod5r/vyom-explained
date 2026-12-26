@@ -13,117 +13,66 @@ interface SceneFourthWallProps {
   onInteract: (id: string) => void;
 }
 
-const renderPreviewContent = (
-  site: FourthWallSite,
+const renderLivePortfolioMirror = (
   device: 'desktop' | 'mobile',
   recursed: boolean,
   onToggleRecursed: () => void
-) => {
-  if (site.isLiveMirror) {
-    return (
-      <div className={`fw-mirror-live ${device === 'mobile' ? 'is-mobile-view' : ''}`}>
-        <div className="fw-mirror-gridlines" aria-hidden="true">
-          <span />
-          <span />
-          <span />
-          <span />
-        </div>
-        <div className="fw-mirror-top v4-micro">
-          <span>VYOM, EXPLAINED.</span>
-          <span className="fw-here-pill">YOU ARE HERE</span>
-        </div>
-        <div className="fw-mirror-hero">
-          <span className="v4-micro fw-mirror-k">LIVE SELF-REFERENCE · #FOURTH-WALL</span>
-          <h4>
-            Can I make you forget you’re reading a <span>PORTFOLIO</span>
-            <span style={{ color: '#E12D1E' }}>?</span>
-          </h4>
-          <p className="fw-mirror-sub">
-            Founder of ZENSICK · Previously Head of Marketing at Veyora · Economics at Hansraj
-          </p>
-        </div>
-        <div className="fw-mirror-strip v4-micro">
-          <div>
-            <strong>₹30L*</strong>
-            <span>Tanish online bulk</span>
-          </div>
-          <div>
-            <strong>3.2x*</strong>
-            <span>XY paid ROAS</span>
-          </div>
-          <div>
-            <strong>30 PAGES</strong>
-            <span>Big Four audit</span>
-          </div>
-        </div>
-        <div className="fw-mirror-foot">
-          <button type="button" onClick={onToggleRecursed} className="fw-recurse-btn v4-micro">
-            {recursed ? 'Close inner mirror ×' : 'Try opening the site inside itself'}
-          </button>
-          {recursed && (
-            <div className="fw-recurse-box" aria-label="Recursive miniature window">
-              <div className="fw-recurse-chrome v4-micro">
-                <i />
-                <i />
-                <span>vyom-explained (nested)</span>
-              </div>
-              <div className="fw-recurse-body v4-micro">
-                <strong>Wait. Who built the nested window?</strong>
-                <span>Alright, stopping before the browser gives up.</span>
-              </div>
-            </div>
-          )}
-        </div>
+) => (
+  <div className={`fw-mirror-live ${device === 'mobile' ? 'is-mobile-view' : ''}`}>
+    <div className="fw-mirror-gridlines" aria-hidden="true">
+      <span />
+      <span />
+      <span />
+      <span />
+    </div>
+    <div className="fw-mirror-top v4-micro">
+      <span>VYOM, EXPLAINED.</span>
+      <span className="fw-here-pill">YOU ARE HERE</span>
+    </div>
+    <div className="fw-mirror-hero">
+      <span className="v4-micro fw-mirror-k">LIVE SELF-REFERENCE · #FOURTH-WALL</span>
+      <h4>
+        Can I make you forget you’re reading a <span>PORTFOLIO</span>
+        <span style={{ color: '#E12D1E' }}>?</span>
+      </h4>
+      <p className="fw-mirror-sub">
+        Founder of ZENSICK · Previously Head of Marketing at Veyora · Economics at Hansraj
+      </p>
+    </div>
+    <div className="fw-mirror-strip v4-micro">
+      <div>
+        <strong>₹30L*</strong>
+        <span>Tanish online bulk</span>
       </div>
-    );
-  }
-
-  if (site.desktopImage) {
-    return (
-      <div className={`fw-real-shot ${device === 'mobile' ? 'is-mobile-view' : ''}`}>
-        <img src={site.desktopImage} alt={site.desktopImageAlt} loading="lazy" />
-        <div className="fw-shot-caption v4-micro">
-          <span>
-            {device === 'mobile'
-              ? `MOBILE PREVIEW CROP · ${site.domainLabel.toUpperCase()}`
-              : `ACTUAL SITE ON WORKSPACE LAPTOP · ${site.domainLabel.toUpperCase()}`}
-          </span>
-          {site.liveUrl && (
-            <a href={site.liveUrl} target="_blank" rel="noopener noreferrer">
-              {site.liveUrl.replace('https://', '')} ↗
-            </a>
-          )}
-        </div>
+      <div>
+        <strong>3.2x*</strong>
+        <span>XY paid ROAS</span>
       </div>
-    );
-  }
-
-  return (
-    <div
-      className={`fw-capture-slot ${device === 'mobile' ? 'is-mobile-view' : ''}`}
-      style={{
-        borderColor: site.theme.line,
-        color: site.theme.ink,
-      }}
-    >
-      <div className="fw-slot-crosshair" aria-hidden="true" />
-      <div className="fw-slot-top v4-micro" style={{ color: site.theme.muted }}>
-        <span>DEV PREVIEW SLOT · {device.toUpperCase()}</span>
-        <span style={{ color: site.theme.accent }}>AWAITING CAPTURE</span>
-      </div>
-      <div className="fw-slot-center">
-        <span className="v4-micro" style={{ color: site.theme.accent }}>
-          {site.category.toUpperCase()}
-        </span>
-        <h4>{site.name}</h4>
-        <p>{site.edgeItems.join(' · ')}</p>
-      </div>
-      <div className="fw-slot-foot v4-micro" style={{ color: site.theme.muted }}>
-        <span>Replaceable slot: {site.dropSlotPath}</span>
+      <div>
+        <strong>30 PAGES</strong>
+        <span>Big Four audit</span>
       </div>
     </div>
-  );
-};
+    <div className="fw-mirror-foot">
+      <button type="button" onClick={onToggleRecursed} className="fw-recurse-btn v4-micro">
+        {recursed ? 'Close inner mirror ×' : 'Try opening the site inside itself'}
+      </button>
+      {recursed && (
+        <div className="fw-recurse-box" aria-label="Recursive miniature window">
+          <div className="fw-recurse-chrome v4-micro">
+            <i />
+            <i />
+            <span>vyom-explained (nested)</span>
+          </div>
+          <div className="fw-recurse-body v4-micro">
+            <strong>Wait. Who built the nested window?</strong>
+            <span>Alright, stopping before the browser gives up.</span>
+          </div>
+        </div>
+      )}
+    </div>
+  </div>
+);
 
 export const SceneFourthWall: React.FC<SceneFourthWallProps> = ({
   highlighterMode,
@@ -134,22 +83,52 @@ export const SceneFourthWall: React.FC<SceneFourthWallProps> = ({
   const rootRef = useRef<HTMLElement | null>(null);
   const act1Ref = useRef<HTMLDivElement | null>(null);
   const act2Ref = useRef<HTMLDivElement | null>(null);
+  const previewScrollRef = useRef<HTMLDivElement | null>(null);
 
   const [activeWorld, setActiveWorld] = useState(0);
   const [deviceView, setDeviceView] = useState<'desktop' | 'mobile'>('desktop');
+  const [pageScrollPct, setPageScrollPct] = useState(0);
+  const [showCallouts, setShowCallouts] = useState(false);
+  const [tiltEnabled, setTiltEnabled] = useState(true);
   const [tabEggOpen, setTabEggOpen] = useState(false);
   const [recursedMirror, setRecursedMirror] = useState(false);
   const [buildNotesOpen, setBuildNotesOpen] = useState<Record<string, boolean>>({});
   const lastBucketRef = useRef(0);
 
-  const currentSite = FOURTH_WALL_SITES[activeWorld] || FOURTH_WALL_SITES[0];
+  const currentSite: FourthWallSite = FOURTH_WALL_SITES[activeWorld] || FOURTH_WALL_SITES[0];
 
-    useEffect(() => {
+  useEffect(() => {
     const id = requestAnimationFrame(() => ScrollTrigger.refresh());
     return () => cancelAnimationFrame(id);
   }, [buildNotesOpen]);
 
-  // Subtle restrained cursor-responsive 3D depth inside Act 1 & Act 2 stages
+  // Reset inner site scroll cleanly whenever world or desktop/mobile mode switches
+  useEffect(() => {
+    setPageScrollPct(0);
+    if (previewScrollRef.current) {
+      previewScrollRef.current.scrollTop = 0;
+    }
+  }, [activeWorld, deviceView]);
+
+  // Sync Scrub Slider -> inner preview container scrollTop
+  const handleScrubChange = (pct: number) => {
+    setPageScrollPct(pct);
+    const el = previewScrollRef.current;
+    if (!el) return;
+    const maxScroll = Math.max(0, el.scrollHeight - el.clientHeight);
+    el.scrollTop = (pct / 100) * maxScroll;
+  };
+
+  // Sync user wheel scroll inside the active preview container -> slider value
+  const handleViewportScroll = () => {
+    const el = previewScrollRef.current;
+    if (!el) return;
+    const maxScroll = Math.max(1, el.scrollHeight - el.clientHeight);
+    const pct = Math.min(100, Math.max(0, Math.round((el.scrollTop / maxScroll) * 100)));
+    setPageScrollPct(pct);
+  };
+
+  // Cursor-responsive restrained 3D depth tilt inside Act 1 & Act 2 stages
   useEffect(() => {
     const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     if (reduced) return;
@@ -164,8 +143,8 @@ export const SceneFourthWall: React.FC<SceneFourthWallProps> = ({
         act1Ref.current.style.setProperty('--ty', ny.toFixed(3));
       }
       if (act2Ref.current) {
-        act2Ref.current.style.setProperty('--tx', nx.toFixed(3));
-        act2Ref.current.style.setProperty('--ty', ny.toFixed(3));
+        act2Ref.current.style.setProperty('--tx', tiltEnabled ? nx.toFixed(3) : '0');
+        act2Ref.current.style.setProperty('--ty', tiltEnabled ? ny.toFixed(3) : '0');
       }
     };
 
@@ -176,18 +155,19 @@ export const SceneFourthWall: React.FC<SceneFourthWallProps> = ({
       if (!raf) raf = requestAnimationFrame(applyTilt);
     };
 
+    applyTilt();
     window.addEventListener('pointermove', onMove, { passive: true });
     return () => {
       window.removeEventListener('pointermove', onMove);
       if (raf) cancelAnimationFrame(raf);
     };
-  }, []);
+  }, [tiltEnabled]);
 
   useLayoutEffect(() => {
     const mm = gsap.matchMedia();
 
     mm.add('(min-width: 901px) and (prefers-reduced-motion: no-preference)', () => {
-      // ACT 1: Direct ScrollTrigger progress keeps --fw immune to ScrollTrigger.refresh() resets
+      // ACT 1: Narrative Interruption + Viewport Pulls Back Into Browser Window
       ScrollTrigger.create({
         trigger: '.fw-act1-pinned',
         start: 'top top',
@@ -209,7 +189,7 @@ export const SceneFourthWall: React.FC<SceneFourthWallProps> = ({
         },
       });
 
-      // ACT 2: Spatial Five-World Stage driven directly by ScrollTrigger progress
+      // ACT 2: Spatial Five-World Showcase
       ScrollTrigger.create({
         trigger: '.fw-act2-pinned',
         start: 'top top',
@@ -253,6 +233,11 @@ export const SceneFourthWall: React.FC<SceneFourthWallProps> = ({
     onInteract(`fw_world_${id}`);
   };
 
+  const stepWorld = (dir: -1 | 1) => {
+    const next = (activeWorld + dir + FOURTH_WALL_SITES.length) % FOURTH_WALL_SITES.length;
+    selectWorld(next, FOURTH_WALL_SITES[next].id);
+  };
+
   const toggleBuildNote = (id: string) => {
     setBuildNotesOpen((prev) => ({ ...prev, [id]: !prev[id] }));
     onInteract(`fw_note_${id}`);
@@ -270,7 +255,6 @@ export const SceneFourthWall: React.FC<SceneFourthWallProps> = ({
         <div className="fw-act1-darkwash" aria-hidden="true" />
 
         <div className="fw-act1-stage">
-          {/* Phase 1 Prompt */}
           <div className="fw-wait-layer">
             <h2 id="fw-wait-heading" className="fw-wait-word">
               Wait<span style={{ color: 'var(--m-accent)' }}>.</span>
@@ -279,7 +263,6 @@ export const SceneFourthWall: React.FC<SceneFourthWallProps> = ({
             <span className="fw-wait-aside">No, seriously.</span>
           </div>
 
-          {/* Phase 2 Pullback: Left Answer + Right Floating Live Browser Object */}
           <div className="fw-pullback-grid">
             <div className="fw-pullback-copy">
               <span className="v4-micro fw-tiny-tag">EXHIBIT A · LIVE DOM OBJECT</span>
@@ -290,12 +273,7 @@ export const SceneFourthWall: React.FC<SceneFourthWallProps> = ({
               </p>
 
               <div className="fw-pointer-note">
-                <svg
-                  className="fw-arrow-svg"
-                  viewBox="0 0 110 34"
-                  fill="none"
-                  aria-hidden="true"
-                >
+                <svg className="fw-arrow-svg" viewBox="0 0 110 34" fill="none" aria-hidden="true">
                   <path
                     d="M4 26 C 36 8, 72 8, 102 18"
                     stroke="currentColor"
@@ -348,15 +326,10 @@ export const SceneFourthWall: React.FC<SceneFourthWallProps> = ({
                 </div>
 
                 <div className="fw-mirror-viewport">
-                  {renderPreviewContent(
-                    FOURTH_WALL_SITES[0],
-                    'desktop',
-                    recursedMirror,
-                    () => {
-                      setRecursedMirror((v) => !v);
-                      onInteract('fw_easter_recursion');
-                    }
-                  )}
+                  {renderLivePortfolioMirror('desktop', recursedMirror, () => {
+                    setRecursedMirror((v) => !v);
+                    onInteract('fw_easter_recursion');
+                  })}
                 </div>
               </div>
             </div>
@@ -369,10 +342,10 @@ export const SceneFourthWall: React.FC<SceneFourthWallProps> = ({
         </div>
       </div>
 
-      {/* ACT 2: Five Digital Worlds Emerge — Contained Dynamic Environment Showcase */}
+      {/* ACT 2: Five Digital Worlds Emerge — Real Live Website Inspection Studio */}
       <div
         ref={act2Ref}
-        className="fw-act2-pinned"
+        className={`fw-act2-pinned ${currentSite.hasLedgerLines ? 'has-ledger' : ''} ${tiltEnabled ? 'has-tilt' : ''}`}
         style={
           {
             '--fw-bg': currentSite.theme.bg,
@@ -380,19 +353,14 @@ export const SceneFourthWall: React.FC<SceneFourthWallProps> = ({
             '--fw-ink': currentSite.theme.ink,
             '--fw-muted': currentSite.theme.muted,
             '--fw-accent': currentSite.theme.accent,
+            '--fw-accent-ink': currentSite.theme.accentInk,
             '--fw-line': currentSite.theme.line,
             '--fw-badge-bg': currentSite.theme.badgeBg,
           } as React.CSSProperties
         }
         onKeyDown={(e) => {
-          if (e.key === 'ArrowRight') {
-            selectWorld((activeWorld + 1) % FOURTH_WALL_SITES.length, currentSite.id);
-          } else if (e.key === 'ArrowLeft') {
-            selectWorld(
-              (activeWorld - 1 + FOURTH_WALL_SITES.length) % FOURTH_WALL_SITES.length,
-              currentSite.id
-            );
-          }
+          if (e.key === 'ArrowRight') stepWorld(1);
+          else if (e.key === 'ArrowLeft') stepWorld(-1);
         }}
       >
         <div className="fw-ghost-wall" aria-hidden="true">
@@ -400,7 +368,7 @@ export const SceneFourthWall: React.FC<SceneFourthWallProps> = ({
         </div>
 
         <div className="fw-act2-inner">
-          {/* Top World Switcher */}
+          {/* Top World Navigation + Prev/Next */}
           <div className="fw-world-nav">
             <div className="fw-world-pills" role="tablist" aria-label="Websites built by Vyom">
               {FOURTH_WALL_SITES.map((site, idx) => (
@@ -417,10 +385,29 @@ export const SceneFourthWall: React.FC<SceneFourthWallProps> = ({
                 </button>
               ))}
             </div>
+
+            <div className="fw-step-arrows">
+              <button
+                type="button"
+                onClick={() => stepWorld(-1)}
+                aria-label="Previous website"
+                className="fw-step-btn v4-micro"
+              >
+                ←
+              </button>
+              <button
+                type="button"
+                onClick={() => stepWorld(1)}
+                aria-label="Next website"
+                className="fw-step-btn v4-micro"
+              >
+                →
+              </button>
+            </div>
           </div>
 
           <div className="fw-world-grid">
-            {/* Left Narrative Column */}
+            {/* Left Editorial Narrative Column */}
             <div className="fw-world-copy">
               <span className="v4-micro fw-world-meta">
                 {currentSite.index} / 05 · {currentSite.category.toUpperCase()}
@@ -446,12 +433,8 @@ export const SceneFourthWall: React.FC<SceneFourthWallProps> = ({
                   >
                     Visit {currentSite.domainLabel} ↗
                   </a>
-                ) : currentSite.isLiveMirror ? (
-                  <span className="fw-you-are-here v4-micro">● Active right now</span>
                 ) : (
-                  <span className="fw-pending-url v4-micro">
-                    URL / screenshot capture pending verification
-                  </span>
+                  <span className="fw-you-are-here v4-micro">● Live inside this tab</span>
                 )}
 
                 <button
@@ -460,7 +443,7 @@ export const SceneFourthWall: React.FC<SceneFourthWallProps> = ({
                   aria-expanded={!!buildNotesOpen[currentSite.id]}
                   className="fw-action-btn v4-micro"
                 >
-                  {buildNotesOpen[currentSite.id] ? 'Hide note' : 'Behind the build'}
+                  {buildNotesOpen[currentSite.id] ? 'Hide build note' : 'Behind the build'}
                 </button>
               </div>
 
@@ -469,13 +452,15 @@ export const SceneFourthWall: React.FC<SceneFourthWallProps> = ({
               )}
             </div>
 
-            {/* Right 3D Spatial Depth Browser Stack */}
+            {/* Right Interactive Side Preview Stage + Studio Controls */}
             <div className="fw-deck-stage">
               <div className="fw-deck">
                 {FOURTH_WALL_SITES.map((site, idx) => {
                   const offset = idx - activeWorld;
                   const isActive = offset === 0;
                   const depthAbs = Math.abs(offset);
+                  const activeImg = deviceView === 'mobile' ? site.mobileImage : site.desktopImage;
+
                   return (
                     <div
                       key={site.id}
@@ -491,64 +476,162 @@ export const SceneFourthWall: React.FC<SceneFourthWallProps> = ({
                       }
                       aria-hidden={!isActive}
                     >
+                      {/* Realistic Browser Top Chrome */}
                       <div className="fw-frame-chrome">
                         <div className="fw-dots" aria-hidden="true">
                           <span />
                           <span />
                           <span />
                         </div>
-                        <span className="fw-frame-url v4-micro">{site.domainLabel}</span>
-                        {site.isLiveMirror && (
+                        <div className="fw-url-pill v4-micro">
+                          <span className="fw-lock-dot" aria-hidden="true" />
+                          <span>{site.domainLabel}</span>
+                        </div>
+                        {site.liveUrl ? (
+                          <a
+                            href={site.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              onInteract(`fw_chrome_${site.id}`);
+                            }}
+                            className="fw-chrome-open v4-micro"
+                          >
+                            Live ↗
+                          </a>
+                        ) : (
                           <span className="fw-here-mini v4-micro">You are here</span>
                         )}
                       </div>
 
+                      {/* Real Website Multi-Fold Scrollable Viewport */}
                       <div className="fw-frame-screen">
-                        {renderPreviewContent(
-                          site,
-                          isActive ? deviceView : 'desktop',
-                          recursedMirror,
-                          () => {
-                            setRecursedMirror((v) => !v);
-                            onInteract('fw_easter_recursion');
-                          }
+                        {site.isLiveMirror ? (
+                          renderLivePortfolioMirror(
+                            isActive ? deviceView : 'desktop',
+                            recursedMirror,
+                            () => {
+                              setRecursedMirror((v) => !v);
+                              onInteract('fw_easter_recursion');
+                            }
+                          )
+                        ) : (
+                          <div
+                            ref={isActive ? previewScrollRef : undefined}
+                            onScroll={isActive ? handleViewportScroll : undefined}
+                            className={`fw-site-scrollbox ${
+                              isActive && deviceView === 'mobile' ? 'is-mobile-view' : ''
+                            }`}
+                          >
+                            <div className="fw-site-imgwrap">
+                              {activeImg && (
+                                <img
+                                  src={activeImg}
+                                  alt={site.desktopImageAlt}
+                                  loading={idx <= 1 ? 'eager' : 'lazy'}
+                                />
+                              )}
+                            </div>
+                          </div>
                         )}
+                        {isActive &&
+                          showCallouts &&
+                          deviceView === 'desktop' &&
+                          pageScrollPct < 15 &&
+                          site.pins.map((pin, pIdx) => (
+                            <div
+                              key={pin.label}
+                              className="fw-callout-pin v4-micro"
+                              style={{ left: `${pin.xPct}%`, top: `${pin.yPct}%` }}
+                            >
+                              <span className="fw-pin-num">0{pIdx + 1}</span>
+                              <span className="fw-pin-text">{pin.label}</span>
+                            </div>
+                          ))}
                       </div>
                     </div>
                   );
                 })}
               </div>
 
-              {/* Project-specific element extending beyond the browser frame + Viewport Switch */}
-              <div className="fw-edge-bleed v4-micro">
-                <div className="fw-edge-left">
-                  <span className="fw-edge-tag">{currentSite.edgeTag}</span>
+              {/* Studio Controller Deck beneath the Side Preview */}
+              <div className="fw-controls-bar v4-micro">
+                <div className="fw-ctrl-left">
                   <div className="fw-device-toggle" role="group" aria-label="Preview viewport size">
                     <button
                       type="button"
-                      onClick={() => setDeviceView('desktop')}
+                      onClick={() => {
+                        setDeviceView('desktop');
+                        onInteract('fw_ctrl_desktop');
+                      }}
                       aria-pressed={deviceView === 'desktop'}
-                      className={`fw-dev-btn v4-micro ${deviceView === 'desktop' ? 'is-active' : ''}`}
+                      className={`fw-dev-btn ${deviceView === 'desktop' ? 'is-active' : ''}`}
                     >
-                      Desktop
+                      Desktop 1440px
                     </button>
                     <button
                       type="button"
-                      onClick={() => setDeviceView('mobile')}
+                      onClick={() => {
+                        setDeviceView('mobile');
+                        onInteract('fw_ctrl_mobile');
+                      }}
                       aria-pressed={deviceView === 'mobile'}
-                      className={`fw-dev-btn v4-micro ${deviceView === 'mobile' ? 'is-active' : ''}`}
+                      className={`fw-dev-btn ${deviceView === 'mobile' ? 'is-active' : ''}`}
                     >
-                      Mobile
+                      Mobile 390px
                     </button>
                   </div>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowCallouts((v) => !v);
+                      onInteract('fw_ctrl_callouts');
+                    }}
+                    aria-pressed={showCallouts}
+                    className={`fw-ctrl-chip ${showCallouts ? 'is-on' : ''}`}
+                  >
+                    {showCallouts ? 'Pins: On' : '+ Pins'}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setTiltEnabled((v) => !v)}
+                    aria-pressed={!tiltEnabled}
+                    className={`fw-ctrl-chip ${!tiltEnabled ? 'is-on' : ''}`}
+                    title="Toggle 3D tilt or flat reading angle"
+                  >
+                    {tiltEnabled ? '3D Tilt: On' : 'Flat View'}
+                  </button>
                 </div>
-                {currentSite.secondaryImage && (
-                  <img
-                    src={currentSite.secondaryImage}
-                    alt="ZENSICK night build workstation"
-                    className="fw-edge-thumb"
-                    loading="lazy"
-                  />
+
+                {!currentSite.isLiveMirror && (
+                  <div className="fw-scrub-wrap">
+                    <label htmlFor="fw-page-scrub" className="fw-scrub-label">
+                      Scroll site ({pageScrollPct}%)
+                    </label>
+                    <input
+                      id="fw-page-scrub"
+                      type="range"
+                      min={0}
+                      max={100}
+                      value={pageScrollPct}
+                      onChange={(e) => handleScrubChange(Number(e.target.value))}
+                      className="fw-scrub-slider"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => handleScrubChange(pageScrollPct > 40 ? 0 : 65)}
+                      className="fw-ctrl-chip"
+                    >
+                      {pageScrollPct > 40 ? 'Top ↑' : 'Lower folds ↓'}
+                    </button>
+                  </div>
+                )}
+
+                {currentSite.isLiveMirror && (
+                  <span className="fw-edge-tag">{currentSite.edgeTag}</span>
                 )}
               </div>
             </div>
@@ -647,7 +730,6 @@ export const SceneFourthWall: React.FC<SceneFourthWallProps> = ({
           justify-content: space-between;
         }
 
-        /* Phase 1 centered interruption */
         .fw-wait-layer {
           position: absolute;
           inset: 0;
@@ -684,7 +766,6 @@ export const SceneFourthWall: React.FC<SceneFourthWallProps> = ({
           opacity: clamp(0, calc((var(--fw) - 0.09) * 8), 1);
         }
 
-        /* Phase 2 Pull-back Grid */
         .fw-pullback-grid {
           flex: 1;
           display: grid;
@@ -755,7 +836,6 @@ export const SceneFourthWall: React.FC<SceneFourthWallProps> = ({
             scale(calc(1.16 - clamp(0, calc((var(--fw) - 0.30) * 3.0), 1) * 0.16))
             rotateY(calc(-5deg + var(--tx) * 3.5deg))
             rotateX(calc(2deg - var(--ty) * 2.5deg));
-          transition: box-shadow 250ms ease;
         }
         .fw-browser-bar {
           display: flex;
@@ -831,7 +911,7 @@ export const SceneFourthWall: React.FC<SceneFourthWallProps> = ({
           transition: width 260ms ease, margin 260ms ease;
         }
         .fw-mirror-live.is-mobile-view {
-          width: 270px;
+          width: 290px;
           margin: 0 auto;
           border-left: 1px solid rgba(17, 17, 17, 0.15);
           border-right: 1px solid rgba(17, 17, 17, 0.15);
@@ -935,10 +1015,19 @@ export const SceneFourthWall: React.FC<SceneFourthWallProps> = ({
           height: 100vh;
           min-height: 640px;
           overflow: hidden;
-          background: var(--fw-bg);
+          background-color: var(--fw-bg);
           color: var(--fw-ink);
           border-top: 1px solid var(--fw-line);
           transition: background-color 480ms cubic-bezier(0.22, 1, 0.36, 1), color 320ms ease;
+        }
+        .fw-act2-pinned.has-ledger {
+          background-image: repeating-linear-gradient(
+            to bottom,
+            transparent 0px,
+            transparent 47px,
+            rgba(29, 37, 49, 0.055) 47px,
+            rgba(29, 37, 49, 0.055) 48px
+          );
         }
         .fw-ghost-wall {
           position: absolute;
@@ -951,7 +1040,7 @@ export const SceneFourthWall: React.FC<SceneFourthWallProps> = ({
           z-index: 0;
         }
         .fw-ghost-wall span {
-          font-size: clamp(4.2rem, 12vw, 11.5rem);
+          font-size: clamp(4.2rem, 11.5vw, 11rem);
           font-weight: 700;
           letter-spacing: -0.06em;
           line-height: 0.9;
@@ -965,10 +1054,10 @@ export const SceneFourthWall: React.FC<SceneFourthWallProps> = ({
           position: relative;
           z-index: 2;
           height: 100%;
-          padding: 20px clamp(20px, 3vw, 44px) 58px;
+          padding: 18px clamp(20px, 3vw, 44px) 54px;
           display: grid;
           grid-template-rows: auto 1fr;
-          gap: clamp(16px, 2.5vw, 30px);
+          gap: clamp(12px, 1.8vw, 24px);
         }
 
         .fw-world-nav {
@@ -977,7 +1066,7 @@ export const SceneFourthWall: React.FC<SceneFourthWallProps> = ({
           justify-content: flex-start;
           align-items: center;
           gap: 10px;
-          padding-right: clamp(280px, 24vw, 340px);
+          padding-right: clamp(280px, 24vw, 350px);
         }
         .fw-world-pills { display: flex; flex-wrap: wrap; gap: 6px; }
         .fw-world-pill {
@@ -1001,31 +1090,27 @@ export const SceneFourthWall: React.FC<SceneFourthWallProps> = ({
         .fw-world-pill span { color: var(--fw-accent); }
         .fw-world-pill strong { font-weight: 500; }
 
-        .fw-device-toggle { display: inline-flex; }
-        .fw-dev-btn {
+        .fw-step-arrows { display: inline-flex; margin-left: 4px; }
+        .fw-step-btn {
           appearance: none;
           background: transparent;
-          color: var(--fw-muted);
+          color: var(--fw-ink);
           border: 1px solid var(--fw-line);
-          padding: 6px 10px;
-          font-size: 10px;
+          padding: 5px 10px;
+          font-size: 11px;
           cursor: pointer;
         }
-        .fw-dev-btn + .fw-dev-btn { border-left: none; }
-        .fw-dev-btn.is-active {
-          background: var(--fw-ink);
-          color: var(--fw-bg);
-          border-color: var(--fw-ink);
-        }
+        .fw-step-btn + .fw-step-btn { border-left: none; }
+        .fw-step-btn:hover { border-color: var(--fw-accent); color: var(--fw-accent); }
 
         .fw-world-grid {
           display: grid;
-          grid-template-columns: 0.92fr 1.38fr;
-          gap: clamp(22px, 3vw, 48px);
+          grid-template-columns: 0.88fr 1.42fr;
+          gap: clamp(22px, 3vw, 44px);
           align-items: center;
           min-height: 0;
         }
-        .fw-world-copy { display: grid; gap: 11px; justify-items: start; }
+        .fw-world-copy { display: grid; gap: 10px; justify-items: start; }
         .fw-world-meta { color: var(--fw-accent); font-size: 10.5px; }
         .fw-world-title {
           margin: 0;
@@ -1036,7 +1121,7 @@ export const SceneFourthWall: React.FC<SceneFourthWallProps> = ({
         }
         .fw-world-headline {
           margin: 0;
-          font-size: clamp(1.05rem, 1.45vw, 1.32rem);
+          font-size: clamp(1.05rem, 1.4vw, 1.28rem);
           font-weight: 500;
           line-height: 1.28;
           letter-spacing: -0.02em;
@@ -1080,11 +1165,11 @@ export const SceneFourthWall: React.FC<SceneFourthWallProps> = ({
         .fw-action-btn.is-primary {
           background: var(--fw-accent);
           border-color: var(--fw-accent);
-          color: #FFFFFF;
+          color: var(--fw-accent-ink);
+          font-weight: 600;
         }
         .fw-action-btn:hover { border-color: var(--fw-accent); }
         .fw-you-are-here { color: var(--fw-accent); font-size: 10.5px; }
-        .fw-pending-url { color: var(--fw-muted); font-size: 10px; }
         .fw-build-note {
           margin: 2px 0 0;
           padding: 8px 11px;
@@ -1095,16 +1180,16 @@ export const SceneFourthWall: React.FC<SceneFourthWallProps> = ({
           max-width: 46ch;
         }
 
-        /* 3D Spatial Depth Deck */
+        /* Right Side Browser Stage */
         .fw-deck-stage {
           position: relative;
           display: grid;
-          gap: 10px;
+          gap: 12px;
           perspective: 1400px;
         }
         .fw-deck {
           position: relative;
-          height: clamp(320px, 50vh, 450px);
+          height: clamp(330px, 53vh, 480px);
           transform-style: preserve-3d;
         }
         .fw-stack-frame {
@@ -1116,26 +1201,29 @@ export const SceneFourthWall: React.FC<SceneFourthWallProps> = ({
           grid-template-rows: auto 1fr;
           transform-origin: center center;
           transition:
-            transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
-            opacity 420ms ease,
-            box-shadow 420ms ease,
+            transform 500ms cubic-bezier(0.22, 1, 0.36, 1),
+            opacity 400ms ease,
+            box-shadow 400ms ease,
             border-color 240ms ease;
         }
         .fw-stack-frame.is-front {
+          transform: translate3d(0, 0, 0) scale(1);
+          opacity: 1;
+          box-shadow: 0 28px 75px rgba(0, 0, 0, 0.28);
+          border-color: var(--fw-accent);
+        }
+        .fw-act2-pinned.has-tilt .fw-stack-frame.is-front {
           transform:
             translate3d(0, 0, 0)
             scale(1)
-            rotateY(calc(var(--tx, 0) * 3.5deg))
-            rotateX(calc(var(--ty, 0) * -2.5deg));
-          opacity: 1;
-          box-shadow: 0 30px 80px rgba(0, 0, 0, 0.36);
-          border-color: var(--fw-accent);
+            rotateY(calc(var(--tx, 0) * 3.2deg))
+            rotateX(calc(var(--ty, 0) * -2.2deg));
         }
         .fw-stack-frame.is-behind {
           cursor: pointer;
-          opacity: calc(max(0, 0.38 - var(--abs) * 0.14));
+          opacity: calc(max(0, 0.36 - var(--abs) * 0.14));
           transform:
-            translate3d(calc(var(--off) * 44px), calc(var(--abs) * 14px), calc(var(--abs) * -90px))
+            translate3d(calc(var(--off) * 42px), calc(var(--abs) * 14px), calc(var(--abs) * -90px))
             scale(calc(1 - var(--abs) * 0.08))
             rotateY(-7deg);
         }
@@ -1149,105 +1237,125 @@ export const SceneFourthWall: React.FC<SceneFourthWallProps> = ({
           justify-content: space-between;
           gap: 10px;
           padding: 8px 12px;
-          background: rgba(12, 12, 14, 0.92);
+          background: rgba(12, 12, 14, 0.94);
           color: #FFFFFF;
           border-bottom: 1px solid rgba(255, 255, 255, 0.12);
         }
-        .fw-frame-url { font-size: 10px; color: rgba(255, 255, 255, 0.76); }
+        .fw-url-pill {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          padding: 2px 10px;
+          background: rgba(255, 255, 255, 0.08);
+          font-size: 10px;
+          color: rgba(255, 255, 255, 0.88);
+        }
+        .fw-lock-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--fw-accent); }
+        .fw-chrome-open {
+          color: #FFFFFF;
+          text-decoration: none;
+          border: 1px solid rgba(255, 255, 255, 0.25);
+          padding: 2px 7px;
+          font-size: 9.5px;
+        }
+        .fw-chrome-open:hover { border-color: var(--fw-accent); color: var(--fw-accent); }
         .fw-here-mini {
           background: #E12D1E;
           color: #FFFFFF;
           padding: 2px 6px;
           font-size: 9px;
         }
-        .fw-frame-screen { overflow: hidden; height: 100%; position: relative; }
+        .fw-frame-screen { overflow: hidden; height: 100%; position: relative; background: #0E0E10; }
 
-        /* Real Screenshot Plate & Honest Capture Slot */
-        .fw-real-shot {
+        /* Real Scrollable Site Container */
+        .fw-site-scrollbox {
           height: 100%;
-          display: grid;
-          grid-template-rows: 1fr auto;
-          background: #0A0A0A;
-          transition: width 260ms ease, margin 260ms ease;
-        }
-        .fw-real-shot.is-mobile-view { width: 290px; margin: 0 auto; border-inline: 1px solid var(--fw-line); }
-        .fw-real-shot img { width: 100%; height: 100%; object-fit: cover; display: block; min-height: 0; }
-        .fw-shot-caption {
-          display: flex;
-          justify-content: space-between;
-          padding: 7px 12px;
-          background: #121212;
-          color: #D4D4D4;
-          font-size: 9.5px;
-        }
-        .fw-shot-caption a { color: var(--fw-accent); text-decoration: none; }
-
-        .fw-capture-slot {
-          height: 100%;
-          padding: 18px 22px;
-          display: flex;
-          flex-direction: column;
-          justify-content: space-between;
-          position: relative;
+          overflow-y: auto;
+          overflow-x: hidden;
+          scrollbar-width: thin;
           background: var(--fw-surface);
           transition: width 260ms ease, margin 260ms ease;
         }
-        .fw-capture-slot.is-mobile-view {
+        .fw-site-scrollbox.is-mobile-view {
           width: 280px;
           margin: 0 auto;
-          border-left: 1px solid var(--fw-line);
-          border-right: 1px solid var(--fw-line);
+          border-left: 1px solid rgba(255, 255, 255, 0.2);
+          border-right: 1px solid rgba(255, 255, 255, 0.2);
+          box-shadow: 0 0 0 999px rgba(0, 0, 0, 0.55);
         }
-        .fw-slot-crosshair {
+        .fw-site-imgwrap { position: relative; width: 100%; }
+        .fw-site-imgwrap img { width: 100%; height: auto; display: block; }
+
+        /* Annotation Pins */
+        .fw-callout-pin {
           position: absolute;
-          inset: 14px;
-          border: 1px dashed var(--fw-line);
+          transform: translate(-50%, -50%);
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          padding: 4px 8px;
+          background: #111111;
+          color: #FFFFFF;
+          border: 1px solid var(--fw-accent);
+          font-size: 9.5px;
+          white-space: nowrap;
+          box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
           pointer-events: none;
         }
-        .fw-slot-top, .fw-slot-foot {
-          position: relative;
+        .fw-pin-num { color: var(--fw-accent); font-weight: 700; }
+
+        /* Studio Controller Bar */
+        .fw-controls-bar {
           display: flex;
           flex-wrap: wrap;
-          gap: 6px;
-          justify-content: space-between;
-          font-size: 9.5px;
-          word-break: break-word;
-        }
-        .fw-slot-center { position: relative; display: grid; gap: 6px; }
-        .fw-slot-center h4 {
-          margin: 0;
-          font-size: clamp(1.7rem, 3vw, 2.7rem);
-          font-weight: 700;
-          letter-spacing: -0.04em;
-        }
-        .fw-slot-center p { margin: 0; font-size: 12px; color: var(--fw-muted); }
-
-        .fw-edge-bleed {
-          display: flex;
           justify-content: space-between;
           align-items: center;
-          gap: 12px;
+          gap: 10px;
           font-size: 10px;
           color: var(--fw-muted);
         }
-        .fw-edge-left {
-          display: flex;
-          flex-wrap: wrap;
-          align-items: center;
-          gap: 12px;
+        .fw-ctrl-left { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+        .fw-device-toggle { display: inline-flex; }
+        .fw-dev-btn {
+          appearance: none;
+          background: transparent;
+          color: var(--fw-muted);
+          border: 1px solid var(--fw-line);
+          padding: 5px 9px;
+          font-size: 10px;
+          cursor: pointer;
         }
+        .fw-dev-btn + .fw-dev-btn { border-left: none; }
+        .fw-dev-btn.is-active {
+          background: var(--fw-ink);
+          color: var(--fw-bg);
+          border-color: var(--fw-ink);
+        }
+        .fw-ctrl-chip {
+          appearance: none;
+          background: transparent;
+          color: var(--fw-ink);
+          border: 1px solid var(--fw-line);
+          padding: 5px 9px;
+          font-size: 10px;
+          cursor: pointer;
+        }
+        .fw-ctrl-chip.is-on {
+          border-color: var(--fw-accent);
+          background: var(--fw-badge-bg);
+        }
+        .fw-scrub-wrap {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+        }
+        .fw-scrub-label { color: var(--fw-ink); min-width: 96px; }
+        .fw-scrub-slider { width: 100px; accent-color: var(--fw-accent); cursor: pointer; }
         .fw-edge-tag {
           padding: 4px 8px;
           border-left: 2px solid var(--fw-accent);
           background: var(--fw-badge-bg);
           color: var(--fw-ink);
-        }
-        .fw-edge-thumb {
-          width: 96px;
-          height: 52px;
-          object-fit: cover;
-          border: 1px solid var(--fw-line);
-          display: block;
         }
 
         /* ================= ACT 3: OUTRO & RETURN ================= */
@@ -1358,10 +1466,7 @@ export const SceneFourthWall: React.FC<SceneFourthWallProps> = ({
           }
           .fw-wait-word, .fw-wait-question { color: #FFFFFF !important; opacity: 1 !important; }
           .fw-wait-aside { color: #B5B5B5 !important; opacity: 1 !important; }
-          .fw-pullback-grid {
-            grid-template-columns: 1fr;
-            opacity: 1 !important;
-          }
+          .fw-pullback-grid { grid-template-columns: 1fr; opacity: 1 !important; }
           .fw-pullback-copy { transform: none !important; }
           .fw-mirror-window { transform: none !important; }
           .fw-mirror-viewport { height: auto; min-height: 290px; }
@@ -1375,6 +1480,7 @@ export const SceneFourthWall: React.FC<SceneFourthWallProps> = ({
           .fw-stack-frame.is-behind { display: none; }
           .fw-stack-frame.is-front { transform: none !important; }
           .fw-ghost-wall { display: none; }
+          .fw-callout-pin { display: none; }
 
           .fw-qa-row { grid-template-columns: 1fr; gap: 8px; }
           .fw-outro-thesis, .fw-outro-foot { padding-left: 0; padding-right: 0; }
